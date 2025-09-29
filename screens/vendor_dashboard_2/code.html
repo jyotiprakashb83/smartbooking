@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            "display": ["Work Sans"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex flex-col min-h-screen">
+<header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark border-b border-black/10 dark:border-white/10">
+<button class="p-2 text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined">
+          menu
+        </span>
+</button>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
+<div class="w-10"></div>
+</header>
+<main class="flex-grow p-4 space-y-6">
+<section>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Overview</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2 rounded-lg p-4 bg-white dark:bg-slate-800/50 shadow-sm">
+<p class="text-base font-medium text-slate-600 dark:text-slate-300">Upcoming Bookings</p>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">3</p>
+</div>
+<div class="flex flex-col gap-2 rounded-lg p-4 bg-white dark:bg-slate-800/50 shadow-sm">
+<p class="text-base font-medium text-slate-600 dark:text-slate-300">Revenue Summary</p>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">$150</p>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Today's Schedule</h2>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white dark:bg-slate-800/50 shadow-sm">
+<img alt="Sarah's avatar" class="w-14 h-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY3soojP1EjuCgN4-_C-FoFjMzJysiEaIGBP3Hxgn1N8IPaDKrxc_Sfxaf9GPtYrxLcYcr4zhJvXuFZTwdFzRO1Q6kruhlK7_Cl8NN6VyCKcDTZfQpSGCPdeBdLL2lxzj33KVM6OtGMi3JvnoPuQd7T7l3htbGoE87uFAqgFSyuaLVaYqoLZw6lCBRXZk0CWwOTNK_uajGE4x5GBkvYU117ZAyvH38dIs-vxuQBhyHizs3VK8Ht02khlSOKCi5WRVzlconhuvOavI"/>
+<div class="flex-1">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Haircut with Sarah</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">10:00 AM - 11:00 AM</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">
+              chevron_right
+            </span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white dark:bg-slate-800/50 shadow-sm">
+<img alt="Emily's avatar" class="w-14 h-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD5FMwtF2RqYqrr9MppqmaR3gjl7A77IOJQK_b8OUhYUufSbUJTSFN_HLIZIpIHn-fw8b-aYlhcIEjyjMFXpBIuhBMpbXjTuXFtM9CzVY8VtxzKx9OAAaiFoXFBKvl9foy1Bp7FUPmvDeist2l4KYrxYjrONwLok2q9PTTMqnXYgRBWa10Pd49JhCk0hUDtOM3euBkRnSdSn26YEIJaRXKlkxYVCorMyp5xFEBhun15m1E_GRnFZJkEUhAMxDLbIqeGACHKMAuWoQ"/>
+<div class="flex-1">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Manicure with Emily</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">1:00 PM - 2:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">
+                chevron_right
+            </span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-white dark:bg-slate-800/50 shadow-sm">
+<img alt="Jessica's avatar" class="w-14 h-14 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYFbGI8CcXnSSnhNDQNs6wpzJhmNz0EYzRhUKIf7HQi_uNVL_LxEw57aUwr250J3LEyQiwHkgeMxvhcj0S8KZdwaIPRkPO3YX1WOlhD7QBVZJF4ge6xylGaOhin4_cc0KqrQnnp93PKolTVtV_CdWA1pUU_qhvJXT_Wkh5R7whuonuTtFOem35ty0S4g-RX21tdEtXQYsS4o8KCUQ8gLJ6z0R6oto8M7SC9okDtYd7UH3FwB_XFus_zPhXa2p7XzEPtiJh3CGAzoU"/>
+<div class="flex-1">
+<p class="font-semibold text-slate-800 dark:text-slate-100">Facial with Jessica</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">3:00 PM - 4:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">
+                chevron_right
+            </span>
+</div>
+</div>
+</section>
+</main>
+<footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-black/10 dark:border-white/10 py-2">
+<nav class="flex justify-around">
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-xs font-medium">Appointments</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">cut</span>
+<span class="text-xs font-medium">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+</footer>
+</div>
+
+</body></html>

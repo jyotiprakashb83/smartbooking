@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        display: ["Work Sans"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px",
+                    },
+                },
+            },
+        };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex flex-col min-h-screen">
+<header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark border-b border-black/10 dark:border-white/10">
+<button class="p-2 text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined"> menu </span>
+</button>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Clients</h1>
+<button class="p-2 text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined"> search </span>
+</button>
+</header>
+<main class="flex-grow p-4 space-y-6">
+<div id="crm">
+<section>
+<div class="flex flex-col gap-4 mb-4">
+<div class="flex space-x-2 overflow-x-auto pb-2">
+<button class="px-3 py-1 text-sm font-medium rounded-full bg-primary/20 text-primary dark:bg-primary/30 dark:text-white whitespace-nowrap">All Clients</button>
+<button class="px-3 py-1 text-sm font-medium rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300 whitespace-nowrap">Top Monthly</button>
+<button class="px-3 py-1 text-sm font-medium rounded-full bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300 whitespace-nowrap">Top Weekly</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-base"> filter_list </span>
+<span>Filter</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-base"> import_export </span>
+<span>Sort</span>
+</button>
+<div class="flex-grow"></div>
+<button class="flex items-center gap-2 text-sm font-medium text-primary dark:text-primary-400">
+<span class="material-symbols-outlined"> file_download </span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800/50 rounded-lg shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-slate-500 dark:text-slate-400">
+<thead class="text-xs text-slate-700 uppercase bg-slate-50 dark:bg-slate-700 dark:text-slate-400">
+<tr>
+<th class="p-4" scope="col">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-slate-100 border-slate-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-slate-800 focus:ring-2 dark:bg-slate-700 dark:border-slate-600" id="checkbox-all" type="checkbox"/>
+<label class="sr-only" for="checkbox-all">checkbox</label>
+</div>
+</th>
+<th class="px-6 py-3" scope="col">Client</th>
+<th class="px-6 py-3" scope="col">Last Visit</th>
+<th class="px-6 py-3" scope="col">Service</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-slate-800/50 border-b dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-slate-100 border-slate-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-slate-800 focus:ring-2 dark:bg-slate-700 dark:border-slate-600" id="checkbox-table-1" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-1">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Olivia Davis's avatar" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_uDN6PIeoan9FABKwbM4lVfC8SSNcFZg2OXIxqIn1hYGTljEa7Ypu2akEMsONlKGOOqgrVhgy3XrZ3jKJl3CqS7iu5NDsdFOJ496GjVr9VutNYIKhRV32Mr32hNj1FQJzbKiaUIUXQUmr900B4Taag8Xt_nS-4PNU9h9OIgKJTIDaoYGkk3znRtsrE2wKb4_shCzT3vuJxOyUFtYgs9T__yc7LEnKnc-wbdoJ2bbnKJ3BA0rcjHIk2lezTqpyjZSQalQhF_chY9A"/>
+<div>
+<p class="font-semibold text-slate-800 dark:text-slate-100">Olivia Davis</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">3 Bookings</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">2023-10-28</td>
+<td class="px-6 py-4">Massage</td>
+</tr>
+<tr class="bg-white dark:bg-slate-800/50 border-b dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-slate-100 border-slate-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-slate-800 focus:ring-2 dark:bg-slate-700 dark:border-slate-600" id="checkbox-table-2" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-2">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Liam Smith's avatar" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGKDdCFL8tn3ovKKzi7uWEY0e6XtLMFFqtD-KcKJ04JcPT9Rru8JdhCP7ub30hzOdDcEHKXq9043-nzuCt2QLdYTG3iTVq3WlezhFk-M12M5TxNQ7JlUjtOtu_mAabo7AfLm90gO1IUL4tbhxuMv3DsvFwaAyeRZME4rVcGKRODeuwvtLD3fczmV1KnQlvUJV2IgD4x-ImW-szj_U17NgmgKx99Lr9pKNsMYLVnnEce1-0OgI0bbDO8t73Y4U11EmdSzv8GNgEaw0"/>
+<div>
+<p class="font-semibold text-slate-800 dark:text-slate-100">Liam Smith</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">5 Bookings</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">2023-10-25</td>
+<td class="px-6 py-4">Haircut</td>
+</tr>
+<tr class="bg-white dark:bg-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-slate-100 border-slate-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-slate-800 focus:ring-2 dark:bg-slate-700 dark:border-slate-600" id="checkbox-table-3" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-3">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sophia Miller's avatar" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/a/ACg8ocIXT9j19vS5nI5Ab3h8x-fH28u88LzYIWhVb8f6R9G3=s96-c-rg-br100"/>
+<div>
+<p class="font-semibold text-slate-800 dark:text-slate-100">Sophia Miller</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">1 Booking</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">2023-10-22</td>
+<td class="px-6 py-4">Manicure</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<div class="sticky bottom-20 z-10 flex items-center justify-center transition-transform duration-300 transform translate-y-24" id="batch-actions">
+<div class="flex items-center gap-4 bg-white dark:bg-slate-800 p-3 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700">
+<button class="flex items-center gap-2 p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">edit</span>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Edit</span>
+</button>
+<button class="flex items-center gap-2 p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">delete</span>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Delete</span>
+</button>
+<button class="flex items-center gap-2 p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">send</span>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Message</span>
+</button>
+</div>
+</div>
+<footer class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-black/10 dark:border-white/10 py-2">
+<nav class="flex justify-around">
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-xs font-medium">Appointments</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-xs font-medium">Clients</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-xs font-medium">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:bg-primary/20" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+</footer>
+<button class="fixed bottom-20 right-4 bg-primary text-white rounded-full p-4 shadow-lg">
+<span class="material-symbols-outlined"> add </span>
+</button>
+</div>
+<script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const batchActions = document.getElementById('batch-actions');
+        const allCheckbox = document.getElementById('checkbox-all');
+        function toggleBatchActions() {
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked && cb.id !== 'checkbox-all');
+            if (anyChecked) {
+                batchActions.classList.remove('translate-y-24');
+            } else {
+                batchActions.classList.add('translate-y-24');
+            }
+        }
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                if (checkbox.id === 'checkbox-all') {
+                    document.querySelectorAll('tbody input[type="checkbox"]').forEach(cb => {
+                        cb.checked = checkbox.checked;
+                    });
+                } else {
+                    const allBodyCheckboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+                    const allBodyCheckboxesChecked = Array.from(allBodyCheckboxes).every(cb => cb.checked);
+                    allCheckbox.checked = allBodyCheckboxesChecked;
+                }
+                toggleBatchActions();
+            });
+        });
+    </script>
+
+</body></html>

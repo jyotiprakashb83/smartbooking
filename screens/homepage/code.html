@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointment Booking</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-zinc-900 dark:text-zinc-200">
+<div class="flex flex-col min-h-screen">
+<main class="flex-grow">
+<div class="relative">
+<div class="absolute inset-0 bg-black/40"></div>
+<div class="relative bg-cover bg-center min-h-[50vh] flex items-center justify-center p-4" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5F_tHmBvXbk60FRKMgDj3lBdMow-97-6YySlVQwbFjWV073mfQgzWLLNTos1E8wV3fOU3nZmjmfY8uijzQtARHnqbfGavNjgyGdbRdW6H9hrq2TkufIOUhyHTdrBFIjXi9KlP4oxyfJWZgyAs_Yh1BGt253-jQQAZ0DYDGRUdKe-UPF4M8NqO4_6ovgB6u2zZKb08tRB_cJ759arNJ6lEWTsp4IjQS00l8DBhuLWWKiZh7emk606iCCRxWi9EuwVGRMta3bPbrAo");'>
+<div class="text-center text-white space-y-4 max-w-2xl">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tight">Find Your Next Appointment</h1>
+<p class="text-lg text-white/90">Discover top-rated professionals for all your needs, from beauty and wellness to home services.</p>
+<div class="flex w-full max-w-lg mx-auto rounded-lg shadow-lg">
+<div class="relative flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400">search</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-l-lg border-0 focus:ring-2 focus:ring-primary bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-200 placeholder-zinc-400" placeholder="Search for services or locations" type="text"/>
+</div>
+<button class="bg-primary text-white font-bold px-6 py-3 rounded-r-lg hover:bg-primary/90 transition-colors">Search</button>
+</div>
+</div>
+</div>
+</div>
+<div class="py-12 px-4">
+<div class="container mx-auto">
+<h2 class="text-2xl font-bold mb-6 text-zinc-900 dark:text-zinc-200">Featured Vendors</h2>
+<div class="flex overflow-x-auto space-x-6 pb-4 -mx-4 px-4">
+<div class="flex-shrink-0 w-72 bg-background-light dark:bg-background-dark rounded-lg shadow-md overflow-hidden">
+<img alt="Top Salons" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPg5hfOKXsD3FkpDr4qvKREm-efHvFRR_k3KXsR95dsvUcpdQ0ZCyPb3GMGUOs2QpUk3qStd4pZQ3u0dkhBTR6Wk4pUhcQ5HfIjNFboXXnIAsLQ3dwF8pIpJv95TE4kE2ocdue9gpFzEiQOW4bIdpwj0A24LM7VaW9MiTBkqG0LjFu-SD9LN-hZNE8S4xCpbYETlSLxGt3drnxM4DxsuqIihWjxerdJwWnfwzsH5xltx55xL4rltUEnNW4uuXImShLmRIEGTebxLg"/>
+<div class="p-4">
+<h3 class="font-bold text-lg text-zinc-900 dark:text-zinc-200">Top Salons</h3>
+<p class="text-zinc-600 dark:text-zinc-400">Discover the best salons in your area.</p>
+</div>
+</div>
+<div class="flex-shrink-0 w-72 bg-background-light dark:bg-background-dark rounded-lg shadow-md overflow-hidden">
+<img alt="Relaxing Spas" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZOqKFYUAcJmCWuOdr-2U3f3dSXIayWQpc29wSWcrSKS5jEEnJWivbzmvhc_DFaEXjQLZBv4NmUb0Jgm1JKvVmdc_-amYLp7Q9CrFwH839tVZIMYbVFLfqVgc2nV4r7Dk1CaNC9PHTOPsmuAieo0JZG7_wyeLqJ7b4YzDLplzZP4UPwqtdbC0u_UTukM9UKFN1DAlM9FO_yQjsQQBJzFMtSBY6PhnM2R25tTQwFvngL2tWPSRv2YgbBlSglmwFdEcxcLlc0cqZZsQ"/>
+<div class="p-4">
+<h3 class="font-bold text-lg text-zinc-900 dark:text-zinc-200">Relaxing Spas</h3>
+<p class="text-zinc-600 dark:text-zinc-400">Find your perfect spa day.</p>
+</div>
+</div>
+<div class="flex-shrink-0 w-72 bg-background-light dark:bg-background-dark rounded-lg shadow-md overflow-hidden">
+<img alt="Home Cleaning" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAut8_xcDtYhJwzAq1xALNp6fzrtk7rNglHP5Xgp-yS0S0kTF_hVuquRwXZOTQi5G3jAu5WOkDndVnaGd0b6QrxJ3r6kTGUsUYR7dqnc_erm3RR4Qwj7ekIdwfZEFGAYWLygpwjOJurQFkGdXKxoHCuY7NJ2QwBbe5EaOUQX_PoaCHifeay_m1fFPomQLuK_W803HdMrdD88017ljivMPWP1TiSpNdUctK_UXFGNqUYmonJEK_nGZG63IB4VKls9FNAaZmOqtKdBU"/>
+<div class="p-4">
+<h3 class="font-bold text-lg text-zinc-900 dark:text-zinc-200">Home Cleaning</h3>
+<p class="text-zinc-600 dark:text-zinc-400">Book a cleaning service today.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="py-8 px-4">
+<div class="container mx-auto flex flex-col sm:flex-row gap-4 justify-center max-w-md">
+<button class="flex-1 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors">Book Now</button>
+<button class="flex-1 bg-primary/20 dark:bg-primary/30 text-primary font-bold py-3 px-6 rounded-lg hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">Vendor Login</button>
+</div>
+</div>
+</main>
+<footer class="bg-background-light dark:bg-background-dark border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12">
+<div class="container mx-auto text-center text-zinc-600 dark:text-zinc-400">
+<div class="flex justify-center gap-6 mb-4">
+<a class="hover:text-primary transition-colors" href="#">About</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+<p>© 2024 Appointment Booking</p>
+</div>
+</footer>
+</div>
+
+</body></html>

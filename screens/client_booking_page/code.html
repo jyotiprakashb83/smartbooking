@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointment Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13a4ec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            "display": ["Work Sans"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2313a4ec' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+      padding-right: 2.5rem;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .time-slot:checked+label {
+      background-color: #13a4ec;
+      color: white;
+      border-color: #13a4ec;
+    }
+    .date-radio:checked+label {
+      background-color: #13a4ec;
+      color: white;
+      border-color: #13a4ec;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex flex-col min-h-screen">
+<header class="p-4 flex items-center justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm z-20 border-b border-slate-200 dark:border-slate-800">
+<button class="text-slate-800 dark:text-white">
+<span class="material-symbols-outlined">
+          arrow_back
+        </span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white absolute left-1/2 -translate-x-1/2">New Booking</h1>
+</header>
+<main class="flex-grow overflow-y-auto px-4 pt-6 pb-24">
+<div class="space-y-8">
+<section id="service-selection">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Select Service &amp; Provider</h2>
+</div>
+<div class="space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary" placeholder="Search for a service" type="text"/>
+</div>
+<div class="relative">
+<label class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-1 block" for="service-category">Select a provider</label>
+<select class="form-select w-full appearance-none bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary" id="service-category">
+<option>The Style Bar</option>
+<option>Any provider</option>
+<option>The Grooming Room</option>
+<option>Nail Palace</option>
+</select>
+</div>
+</div>
+</section>
+<section class="border-t border-slate-200 dark:border-slate-800 pt-8" id="date-selection">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">2</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Select a Date</h2>
+</div>
+<div class="flex space-x-3 overflow-x-auto pb-4">
+<div class="flex-shrink-0">
+<input checked="" class="hidden date-radio" id="date-today" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-today">
+<span class="font-bold text-lg">Today</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 26</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-1" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-1">
+<span class="font-bold text-lg">Fri</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 27</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-2" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-2">
+<span class="font-bold text-lg">Sat</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 28</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-3" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-3">
+<span class="font-bold text-lg">Sun</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 29</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-4" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-4">
+<span class="font-bold text-lg">Mon</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 30</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-5" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-5">
+<span class="font-bold text-lg">Tue</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Oct 31</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-6" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-6">
+<span class="font-bold text-lg">Wed</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Nov 1</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-7" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-7">
+<span class="font-bold text-lg">Thu</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Nov 2</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-8" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-8">
+<span class="font-bold text-lg">Fri</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Nov 3</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-9" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-9">
+<span class="font-bold text-lg">Sat</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Nov 4</span>
+</label>
+</div>
+<div class="flex-shrink-0">
+<input class="hidden date-radio" id="date-10" name="date" type="radio"/>
+<label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-10">
+<span class="font-bold text-lg">Sun</span>
+<span class="text-sm text-slate-500 dark:text-slate-400">Nov 5</span>
+</label>
+</div>
+</div>
+</section>
+<section class="border-t border-slate-200 dark:border-slate-800 pt-8" id="time-slot-selection">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">3</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Select a Time</h2>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<input class="hidden time-slot" id="slot-1" name="time-slot" type="radio"/>
+<label class="text-center text-primary dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg py-2 cursor-pointer hover:border-primary" for="slot-1">09:00 AM</label>
+<input checked="" class="hidden time-slot" id="slot-2" name="time-slot" type="radio"/>
+<label class="text-center text-primary dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg py-2 cursor-pointer hover:border-primary" for="slot-2">10:00 AM</label>
+<input class="hidden time-slot" id="slot-3" name="time-slot" type="radio"/>
+<label class="text-center text-primary dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg py-2 cursor-pointer hover:border-primary" for="slot-3">11:00 AM</label>
+<input class="hidden time-slot" disabled="" id="slot-4" name="time-slot" type="radio"/>
+<label class="text-center text-slate-400 dark:text-slate-600 border border-slate-200 dark:border-slate-800 rounded-lg py-2 cursor-not-allowed bg-slate-100 dark:bg-slate-800/50" for="slot-4">12:00 PM</label>
+<input class="hidden time-slot" id="slot-5" name="time-slot" type="radio"/>
+<label class="text-center text-primary dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg py-2 cursor-pointer hover:border-primary" for="slot-5">01:00 PM</label>
+<input class="hidden time-slot" id="slot-6" name="time-slot" type="radio"/>
+<label class="text-center text-primary dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg py-2 cursor-pointer hover:border-primary" for="slot-6">02:00 PM</label>
+</div>
+</section>
+<section class="border-t border-slate-200 dark:border-slate-800 pt-8" id="client-details">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">4</div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Your Details</h2>
+</div>
+<div class="space-y-4">
+<input class="w-full bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary" placeholder="Full Name" type="text" value="Jane Doe"/>
+<input class="w-full bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary" placeholder="Email Address" type="email" value="jane.doe@example.com"/>
+<input class="w-full bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary" placeholder="Phone Number" type="tel"/>
+<textarea class="w-full bg-slate-200 dark:bg-slate-800 border-none text-slate-900 dark:text-white rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary" placeholder="Booking Notes (optional)" rows="3"></textarea>
+</div>
+</section>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 z-10">
+<button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-opacity-90 transition">
+        Confirm Booking
+      </button>
+</div>
+</div>
+
+</body></html>
