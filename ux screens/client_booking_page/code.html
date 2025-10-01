@@ -58,6 +58,11 @@
     }
   </style>
 <style>
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .scroll-smooth { scroll-behavior: smooth; }
+  </style>
+<style>
     body {
       min-height: max(884px, 100dvh);
     }
@@ -101,7 +106,7 @@
 <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold">2</div>
 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Select a Date</h2>
 </div>
-<div class="flex space-x-3 overflow-x-auto pb-4">
+<div class="flex space-x-3 overflow-x-auto scroll-smooth no-scrollbar pb-4">
 <div class="flex-shrink-0">
 <input checked="" class="hidden date-radio" id="date-today" name="date" type="radio"/>
 <label class="cursor-pointer flex flex-col items-center justify-center w-20 h-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 text-center" for="date-today">

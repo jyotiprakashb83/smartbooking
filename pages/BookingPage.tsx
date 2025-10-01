@@ -30,6 +30,7 @@ const BookingPage: React.FC = () => {
     
     const [selectedDate, setSelectedDate] = useState<Date>(dates[0]);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
+    const [searchQuery, setSearchQuery] = useState<string>('');
     const [selectedVendorId, setSelectedVendorId] = useState<string>(MOCK_VENDORS[0].id);
     // For simplicity, we'll use a fixed service duration. A real app would let the user select a service.
     const selectedServiceDuration = 60; // in minutes
@@ -79,6 +80,10 @@ const BookingPage: React.FC = () => {
     
     return (
         <div className="bg-white min-h-screen">
+            <style>{`
+                .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+                .no-scrollbar::-webkit-scrollbar { display: none; }
+            `}</style>
             <header className="bg-white sticky top-0 z-10 shadow-sm">
                 <div className="max-w-md mx-auto p-4 flex items-center">
                     <button onClick={() => navigate(-1)} className="p-2 -ml-2">
@@ -95,7 +100,12 @@ const BookingPage: React.FC = () => {
                     <div className="mt-4 pl-12 space-y-4">
                         <div className="relative">
                             <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                            <input type="text" placeholder="Search for a service" className="w-full pl-10 pr-4 py-3 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"/>
+                            <input 
+                                type="text" 
+                                placeholder="Search times (e.g., 10:00, PM)" 
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="w-full pl-10 pr-4 py-3 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"/>
                         </div>
                         <div className="relative">
                             <select 
@@ -115,7 +125,7 @@ const BookingPage: React.FC = () => {
                 <section>
                     <StepIndicator step={2} title="Select a Date" />
                     <div className="mt-4 pl-12 -mx-6">
-                        <div className="flex space-x-3 overflow-x-auto pb-2 px-6">
+                        <div className="flex space-x-3 overflow-x-auto scroll-smooth no-scrollbar pb-2 px-6">
                             {dates.map((d, i) => {
                                 const isSelected = selectedDate.getTime() === d.getTime();
                                 return (
@@ -136,7 +146,12 @@ const BookingPage: React.FC = () => {
                 <section>
                     <StepIndicator step={3} title="Select a Time" />
                      <div className="mt-4 pl-12 grid grid-cols-3 gap-3">
-                        {availableTimes.length > 0 ? availableTimes.map(({ time, available }) => (
+                        {availableTimes.length > 0 ? availableTimes
+                            .filter(({ time }) => {
+                                if (!searchQuery.trim()) return true;
+                                return time.toLowerCase().includes(searchQuery.trim().toLowerCase());
+                            })
+                            .map(({ time, available }) => (
                              <button 
                                 key={time} 
                                 onClick={() => available && setSelectedTime(time)} 
